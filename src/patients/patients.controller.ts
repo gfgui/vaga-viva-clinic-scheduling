@@ -20,25 +20,25 @@ export class PatientsController {
   constructor(private readonly patients: PatientsService) {}
 
   @Post()
-  create(@Body() data: PatientData, @Res({ passthrough: true }) response: Response): Patient {
-    const patient = this.patients.create(data);
-    response.location(`/patients/${patient.id}`);
-    return patient;
+  async create(@Body() data: PatientData, @Res({ passthrough: true }) response: Response): Promise<Patient> {
+    const created = await this.patients.create(data);
+    response.location(`/patients/${created.id}`);
+    return created;
   }
 
   @Get(':id')
-  findOne(@Param('id', ParseIntPipe) id: number): Patient {
+  findOne(@Param('id', ParseIntPipe) id: number): Promise<Patient> {
     return this.patients.findOne(id);
   }
 
   @Put(':id')
-  update(@Param('id', ParseIntPipe) id: number, @Body() data: PatientData): Patient {
+  update(@Param('id', ParseIntPipe) id: number, @Body() data: PatientData): Promise<Patient> {
     return this.patients.update(id, data);
   }
 
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
-  remove(@Param('id', ParseIntPipe) id: number): void {
-    this.patients.remove(id);
+  remove(@Param('id', ParseIntPipe) id: number): Promise<void> {
+    return this.patients.remove(id);
   }
 }

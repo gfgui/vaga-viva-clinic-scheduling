@@ -1,35 +1,53 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
+import { PrismaService } from '../prisma/prisma.service.js';
 import type { Patient, PatientData } from './patient.js';
 
 @Injectable()
 export class PatientsService {
-  private readonly patients = new Map<number, Patient>();
-  private nextId = 1;
+  constructor(private readonly prisma: PrismaService) {}
 
-  create(data: PatientData): Patient {
-    const patient = { id: this.nextId, ...data };
-    this.nextId += 1;
-    this.patients.set(patient.id, patient);
-    return patient;
+  async create(data: PatientData): Promise<Patient> {
+    const patient = await this.prisma.patient.create({ data: this.toPrismaData(data) });
+    return this.toPatient(patient);
   }
 
-  findOne(id: number): Patient {
-    const patient = this.patients.get(id);
-    if (patient === undefined) {
+  async findOne(id: number): Promise<Patient> {
+    const patient = await this.prisma.patient.findUnique({ where: { id } });
+    if (patient === null) {
       throw new NotFoundException();
     }
-    return patient;
+    return this.toPatient(patient);
   }
 
-  update(id: number, data: PatientData): Patient {
-    this.findOne(id);
-    const patient = { id, ...data };
-    this.patients.set(id, patient);
-    return patient;
+  async update(id: number, data: PatientData): Promise<Patient> {
+    const result = await this.prisma.patient.updateMany({ where: { id }, data: this.toPrismaData(data) });
+    if (result.count === 0) {
+      throw new NotFoundException();
+    }
+    return this.findOne(id);
   }
 
-  remove(id: number): void {
-    this.findOne(id);
-    this.patients.delete(id);
+  async remove(id: number): Promise<void> {
+    const result = await this.prisma.patient.deleteMany({ where: { id } });
+    if (result.count === 0) {
+      throw new NotFoundException();
+    }
+  }
+
+  private toPrismaData(data: PatientData) {
+    return {
+      ...data,
+      birthDate: new Date(`${data.birthDate}T00:00:00.000Z`),
+    };
+  }
+
+  private toPatient(patient: { id: number; name: string; email: string; phone: string; birthDate: Date }): Patient {
+    return {
+      id: patient.id,
+      name: patient.name,
+      email: patient.email,
+      phone: patient.phone,
+      birthDate: patient.birthDate.toISOString().slice(0, 10),
+    };
   }
 }
