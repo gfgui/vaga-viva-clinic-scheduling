@@ -4,6 +4,21 @@ Repositório-modelo do arquétipo `typescript-node` do Vaga Viva: a API de um si
 
 O projeto começa incompleto. Cada missão do seu plano tem testes automatizados que falham até você implementá-la. O contrato de cada missão está em `missoes/`.
 
+## Seu projeto
+
+Este projeto foi montado a partir de uma vaga júnior que pede Programação em TypeScript e JavaScript, Node.js e NestJS, além de PostgreSQL, SQL, testes automatizados, Git, Docker e integração contínua. Ao construir um sistema de agendamento de clínica, você percorre essas competências na prática, do cadastro de pacientes até a consulta de horários livres no banco. Ele vai te preparar para entrar na vaga com experiência concreta em cada um desses pontos.
+
+O projeto pratica JavaScript, TypeScript, Node.js e NestJS, mas não pratica Next.js, que aparece entre as tecnologias da vaga. O que você treina aqui, como arquitetura de APIs, banco de dados, testes e entrega contínua, continua valendo para a vaga, mesmo sem a stack de frontend que fica de fora.
+
+| Ordem | Missão | Issue |
+| --- | --- | --- |
+| 1 | Cadastro de pacientes | [#1](https://github.com/gfgui/vaga-viva-clinic-scheduling/issues/1) |
+| 2 | Pacientes no banco de dados | [#2](https://github.com/gfgui/vaga-viva-clinic-scheduling/issues/2) |
+| 3 | Caça ao bug | [#3](https://github.com/gfgui/vaga-viva-clinic-scheduling/issues/3) |
+| 4 | Pipeline de integração contínua | [#4](https://github.com/gfgui/vaga-viva-clinic-scheduling/issues/4) |
+| 5 | Regras de agendamento | [#5](https://github.com/gfgui/vaga-viva-clinic-scheduling/issues/5) |
+| 6 | Consulta de horários livres | [#6](https://github.com/gfgui/vaga-viva-clinic-scheduling/issues/6) |
+
 ## Tecnologias
 
 Node.js 22, TypeScript, NestJS, Prisma, PostgreSQL 17, Luxon, Jest, Supertest e Testcontainers.
