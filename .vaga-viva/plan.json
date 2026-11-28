@@ -1,0 +1,5 @@
+{
+  "archetype" : "typescript-node",
+  "domain" : "clinic-scheduling",
+  "missions" : [ "patients-api", "persistence", "bug-hunt", "ci-pipeline", "scheduling-rules", "availability-query" ]
+}
